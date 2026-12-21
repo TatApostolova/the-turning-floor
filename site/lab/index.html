@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="The Lab: a proposed 'Plan my term' feature built three ways (code, agent, hybrid) and tested on 25 visitors, before anyone builds it for real.">
+    <title>The Lab · The Turning Floor</title>
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="lab.css">
+    <script type="module" src="lab.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true"></span>The Turning Floor</a>
+      <nav aria-label="Main navigation">
+        <a href="../index.html#timetable">Timetable</a>
+        <a href="../index.html#assistant">Ask us</a>
+        <a href="../policies.html">Policies</a>
+        <a href="index.html" aria-current="page">The Lab</a>
+      </nav>
+    </header>
+
+    <main class="lab">
+      <section class="lab-intro">
+        <p class="eyebrow">Behaviour prototyping</p>
+        <h1>The Lab: “Plan my term”</h1>
+        <p class="lead">The studio is thinking about a new feature: a visitor describes their experience, free evenings, budget and goal, and gets a term of classes they can actually join.
+          Before anyone builds it, we wrote down what it must do, built it <strong>three ways</strong>, and ran all three on the same 25 visitors.
+          Code checks every plan against the rules. No AI marks the AI's work.</p>
+        <div class="versions" id="version-cards"></div>
+        <details class="rules">
+          <summary>The rules every plan must meet (from the capability card)</summary>
+          <ol id="hard-rules" class="rule-list"></ol>
+          <p class="note">Soft rules, which need judgement and are left to people: fit the goal, move up a level where you can, use the budget and days well, and give true, specific reasons.</p>
+        </details>
+      </section>
+
+      <section id="run" aria-labelledby="run-title">
+        <h2 id="run-title">Run the Lab</h2>
+        <div class="run-panel">
+          <fieldset>
+            <legend>Versions</legend>
+            <div id="version-picks" class="picks"></div>
+          </fieldset>
+          <label>Runs of each scenario
+            <select id="repeats">
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3" selected>3</option>
+            </select>
+          </label>
+          <label>Scenarios
+            <select id="scenario-pick"><option value="all">All 25</option></select>
+          </label>
+          <div class="run-buttons">
+            <button class="btn btn-gold" id="run-btn" type="button">Run</button>
+            <button class="btn btn-quiet" id="stop-btn" type="button" disabled>Stop</button>
+          </div>
+        </div>
+        <p id="key-status" class="note"></p>
+        <p id="run-status" class="run-status" role="status" aria-live="polite"></p>
+        <progress id="run-progress" max="1" value="0" hidden></progress>
+        <p class="note">The AI versions send each scenario to the AI provider you set up on the studio page. One run of all 25 scenarios through both AI versions makes about 150 model calls, and three repeats about 450. Free models allow fewer a day, so start with one scenario.
+          <button class="linklike" id="download-btn" type="button">Download results</button> ·
+          <label class="linklike">Load results <input id="load-input" type="file" accept="application/json" hidden></label></p>
+      </section>
+
+      <section id="summary" aria-labelledby="summary-title">
+        <h2 id="summary-title">Results</h2>
+        <p id="source-note" class="note"></p>
+        <div class="table-wrap"><table id="summary-table"></table></div>
+      </section>
+
+      <section id="gaps" aria-labelledby="gaps-title">
+        <h2 id="gaps-title">Requirements gaps</h2>
+        <p class="note">Scenarios where the versions gave different plans that all meet the rules. Each one is a decision the capability card doesn't make yet.</p>
+        <ol id="gap-list" class="gap-list"></ol>
+      </section>
+
+      <section id="scenarios" aria-labelledby="scenarios-title">
+        <h2 id="scenarios-title">Every scenario</h2>
+        <p class="note">✓ meets every rule and the scenario's checks · ◐ meets the rules but misses a check · ✗ breaks a rule. Open a row for the plans, reasons and costs.</p>
+        <div id="scenario-list" class="scenario-list"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p class="muted">A fictional studio for the Open Agentic Web demonstration. <a href="../index.html">Home</a></p>
+    </footer>
+  </body>
+</html>

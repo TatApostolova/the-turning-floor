@@ -64,6 +64,18 @@ folder has its own manifest, so the studio assistant does not see these tools. R
 planner network with `build_network.mjs <folder>/<name>.hocon --runtime site/runtime
 --manifest <folder>/agent-manifest.json`.
 
+## The Lab
+
+`site/lab/index.html` runs 25 visitor scenarios (`site/lab/scenarios.js`) through all
+three versions and scores every plan with code (`site/lab/lab-runner.js`), never an AI
+judge: the card's hard rules, each scenario's own checks, whether repeats agree, and
+model calls, tokens and time from the runtime's trace. Where versions give different
+valid plans, the page lists a requirements gap with the question it raises.
+
+Version B runs as the page loads. A and C use the AI provider set up in the studio
+assistant's settings. To publish a recorded run, download the results from the Lab and
+save them as `site/lab/results/recorded-run.json`; the page re-scores them on load.
+
 ## Licence
 
 Apache-2.0. See [LICENSE](LICENSE).

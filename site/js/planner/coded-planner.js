@@ -52,12 +52,16 @@ export function goalWeights(goal) {
   return { weights, topics, recognised };
 }
 
-/** Whether the class is the highest level the visitor can join in its style. */
+/**
+ * Whether the class is the visitor's next step in its style: the highest level on this
+ * term's timetable that they can join. A swing improver's next step is Swing Improver
+ * again when the studio runs no Swing Intermediate class.
+ */
 function isNextStep(cls, experience) {
   if (cls.style === "wedding") return true;
-  const has = EXPERIENCE.indexOf(experience[cls.style] || "none");
-  const needs = EXPERIENCE.indexOf(requiredExperience(cls));
-  return needs === Math.min(has, EXPERIENCE.length - 2);
+  const joinable = CLASSES.filter(c => c.style === cls.style && checkPrerequisite(c, experience).ok);
+  const top = Math.max(...joinable.map(c => EXPERIENCE.indexOf(requiredExperience(c))));
+  return EXPERIENCE.indexOf(requiredExperience(cls)) === top;
 }
 
 /** The classes a visitor could join at all, before combining them (H2-H5). */
@@ -129,9 +133,13 @@ export function planTermCoded(raw) {
   const notes = [];
   if (!goal.recognised) notes.push("I could not match your goal to a style, so I looked at every style equally.");
   if (!best) {
-    notes.push(eligibleClasses(request).length
-      ? "No combination of classes you can join fits your budget."
-      : "No class fits your days, level and partner situation this term.");
+    const eligible = eligibleClasses(request);
+    const wanted = eligible.filter(cls => goal.weights[cls.style] > 0);
+    notes.push(!eligible.length
+      ? "No class fits your days, level and partner situation this term."
+      : !wanted.length
+        ? "The classes you can join on your days are not in the styles your goal asks for."
+        : "No class you can join in the styles you want fits your budget.");
     return { ok: true, plan: { classIds: [], total: 0, reasons: {}, notes } };
   }
   const reasons = {};

@@ -14,6 +14,20 @@ export const DEFAULT_MAX_CLASSES = 2;
 /** The styles a visitor can have experience in (the wedding course is not a ladder). */
 export const EXPERIENCE_STYLES = STYLES.filter(s => s.id !== "wedding").map(s => s.id);
 
+/** The capability card's hard rules, by id, as the Lab shows them. */
+export const HARD_RULES = {
+  H1: "Every class is on this term's timetable.",
+  H2: "The visitor meets each class's level.",
+  H3: "Partner classes only with a partner.",
+  H4: "Every class has a free place.",
+  H5: "Only on the visitor's available days.",
+  H6: "No two classes overlap.",
+  H7: "The total is within the budget.",
+  H8: "No more classes than asked for.",
+  H9: "At most one class per style.",
+  H10: "The total matches the site's own quote.",
+};
+
 /** JSON Schema of a plan request, for website actions and agents. */
 export const REQUEST_SCHEMA = {
   type: "object",
