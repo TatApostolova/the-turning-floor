@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 440" role="img" aria-labelledby="t">
+  <title id="t">A stylised couple dancing a turn under a mirror ball</title>
+  <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff1c9"/>
+      <stop offset="0.5" stop-color="#f2c46d"/>
+      <stop offset="1" stop-color="#d9894a"/>
+    </linearGradient>
+    <linearGradient id="rose" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffd1e0"/>
+      <stop offset="0.55" stop-color="#ff6f9c"/>
+      <stop offset="1" stop-color="#b8326a"/>
+    </linearGradient>
+    <linearGradient id="skirt" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff6f9c" stop-opacity="0.95"/>
+      <stop offset="1" stop-color="#c2185b" stop-opacity="0.55"/>
+    </linearGradient>
+    <radialGradient id="ball" cx="0.35" cy="0.3" r="0.8">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.35" stop-color="#d8d2e6"/>
+      <stop offset="1" stop-color="#6c5a80"/>
+    </radialGradient>
+    <clipPath id="ballclip"><circle cx="345" cy="70" r="34"/></clipPath>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- Mirror ball -->
+  <line x1="345" y1="0" x2="345" y2="36" stroke="#a99bbd" stroke-width="2"/>
+  <circle cx="345" cy="70" r="34" fill="url(#ball)"/>
+  <g clip-path="url(#ballclip)" stroke="#5b4a70" stroke-width="1" opacity="0.55" fill="none">
+    <path d="M311 52h68M311 64h68M311 76h68M311 88h68M311 100h68"/>
+    <path d="M321 36c-6 20-6 48 0 68M333 36c-3 20-3 48 0 68M345 36v68M357 36c3 20 3 48 0 68M369 36c6 20 6 48 0 68"/>
+  </g>
+  <g fill="#fff" opacity="0.9">
+    <rect x="330" y="54" width="7" height="7" rx="1"/>
+    <rect x="349" y="66" width="5" height="5" rx="1" opacity="0.7"/>
+  </g>
+  <!-- light beams from the ball -->
+  <g stroke="url(#gold)" stroke-width="2" stroke-linecap="round" opacity="0.5">
+    <path d="M318 98 L250 190"/>
+    <path d="M330 104 L300 230"/>
+    <path d="M362 102 L400 200"/>
+  </g>
+
+  <!-- Swirling ribbons around the couple -->
+  <g fill="none" stroke-linecap="round" filter="url(#glow)">
+    <path d="M40 330c40-70 120-40 150-10s110 40 170-30" stroke="url(#gold)" stroke-width="4" opacity="0.9"/>
+    <path d="M60 370c60-30 130-10 180 5s90 0 130-40" stroke="url(#rose)" stroke-width="3" opacity="0.8"/>
+    <path d="M90 150c-30 30-30 80 10 110" stroke="url(#gold)" stroke-width="2.5" opacity="0.6"/>
+  </g>
+
+  <!-- Follow: spinning, skirt flared -->
+  <g>
+    <path d="M232 212c-40 20-78 60-92 92 34 6 70-4 96-18 28 14 72 26 112 14-14-40-50-74-90-88z" fill="url(#skirt)"/>
+    <path d="M236 214c-18 30-30 60-34 88M248 214c6 30 18 58 40 84M242 214c-4 32-2 62 4 92" stroke="#ffd1e0" stroke-width="1.5" fill="none" opacity="0.55"/>
+    <g stroke="url(#rose)" stroke-width="10" stroke-linecap="round" fill="none">
+      <path d="M248 142c-6 22-10 44-8 70"/>
+      <path d="M246 150c-14-24-26-46-30-74"/>
+      <path d="M250 156c22 4 44 10 64 22"/>
+      <path d="M236 300c-4 30-10 52-20 74"/>
+      <path d="M262 296c8 26 10 48 8 72"/>
+    </g>
+    <circle cx="252" cy="124" r="15" fill="url(#rose)"/>
+    <path d="M262 112c14-6 26 0 30 10-10-4-20-4-30 2z" fill="#b8326a"/>
+  </g>
+
+  <!-- Lead: anchoring the turn -->
+  <g stroke="url(#gold)" stroke-width="11" stroke-linecap="round" fill="none">
+    <path d="M168 136c4 30 6 62 2 96"/>
+    <path d="M168 146c14-24 32-46 46-70"/>
+    <path d="M166 158c-20 12-36 30-44 50"/>
+    <path d="M170 232c-8 40-22 74-40 108"/>
+    <path d="M172 232c14 38 20 72 20 108"/>
+    <path d="M130 340l-16 4M192 340l16 2"/>
+  </g>
+  <circle cx="166" cy="116" r="16" fill="url(#gold)"/>
+
+  <!-- Joined hands sparkle -->
+  <g transform="translate(215 74)" filter="url(#glow)">
+    <path d="M0-14L3-3 14 0 3 3 0 14-3 3-14 0-3-3z" fill="#fff6dc"/>
+  </g>
+  <g fill="#fff6dc">
+    <path transform="translate(110 120) scale(0.6)" d="M0-14L3-3 14 0 3 3 0 14-3 3-14 0-3-3z"/>
+    <path transform="translate(300 300) scale(0.5)" d="M0-14L3-3 14 0 3 3 0 14-3 3-14 0-3-3z"/>
+    <path transform="translate(380 250) scale(0.7)" d="M0-14L3-3 14 0 3 3 0 14-3 3-14 0-3-3z"/>
+    <circle cx="70" cy="230" r="2.5"/><circle cx="395" cy="140" r="2"/><circle cx="140" cy="60" r="2"/>
+  </g>
+</svg>

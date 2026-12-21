@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="The Turning Floor is a fictional dance studio offering salsa, ballroom, contemporary, swing and wedding first dance classes.">
+    <title>The Turning Floor · Dance studio</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="js/app.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>The Turning Floor</a>
+      <nav aria-label="Main navigation">
+        <a href="#timetable">Timetable</a>
+        <a href="#levels">Levels</a>
+        <a href="#prices">Prices</a>
+        <a href="#trial">Book a trial</a>
+        <a href="policies.html">Policies</a>
+      </nav>
+    </header>
+
+    <section class="stage" id="stage" aria-labelledby="welcome">
+      <div class="stage-inner">
+        <div class="stage-text">
+          <p class="eyebrow">Ashcombe · Evenings and Saturdays</p>
+          <h1 id="welcome">Find your footing.<br><span class="shimmer">Then find your turn.</span></h1>
+          <p class="lede">Small, friendly classes in salsa, ballroom, contemporary and swing, and a six-week
+            course for couples preparing their wedding first dance. Come on your own or bring a partner.</p>
+          <div class="stage-actions">
+            <a class="btn btn-gold" href="#trial">Book a trial class</a>
+            <a class="btn btn-ghost" href="#timetable">See the timetable</a>
+          </div>
+          <p class="demo-note">A fictional studio built as a demonstration. Classes, people and prices are
+            invented, and trial bookings are kept in this page only until you refresh it.</p>
+        </div>
+        <img class="stage-art" src="img/hero-dancers.svg" alt="A stylised couple dancing a turn under a mirror ball" width="420" height="440">
+      </div>
+      <svg class="stage-wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 40c180 40 360 50 560 20S960-10 1160 20s220 40 280 30v40H0z" fill="currentColor"/>
+        <path d="M0 40c180 40 360 50 560 20S960-10 1160 20s220 40 280 30" fill="none" stroke="#f2c46d" stroke-width="2" opacity="0.8"/>
+      </svg>
+    </section>
+
+    <main>
+
+      <section id="timetable" aria-labelledby="timetable-heading">
+        <div class="section-head">
+          <h2 id="timetable-heading">Timetable</h2>
+          <p id="term-line" class="muted"></p>
+        </div>
+        <form id="filters" class="filters" aria-label="Filter the timetable">
+          <label>Style
+            <select id="filter-style"><option value="">All styles</option></select>
+          </label>
+          <label>Level
+            <select id="filter-level"><option value="">All levels</option></select>
+          </label>
+          <label>Day
+            <select id="filter-day"><option value="">Any day</option></select>
+          </label>
+          <label class="check"><input id="filter-open" type="checkbox"> Places left only</label>
+        </form>
+        <div class="table-wrap">
+          <table id="timetable-table">
+            <thead>
+              <tr><th scope="col">Day</th><th scope="col">Time</th><th scope="col">Class</th><th scope="col">Teacher</th><th scope="col">Term price</th><th scope="col">Places</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p id="timetable-empty" class="muted" hidden>No classes match these filters.</p>
+      </section>
+
+      <section id="levels" aria-labelledby="levels-heading">
+        <h2 id="levels-heading">Levels and styles</h2>
+        <div class="cards" id="level-cards"></div>
+        <h3>Styles</h3>
+        <ul class="style-cards" id="style-list"></ul>
+      </section>
+
+      <section id="prices" aria-labelledby="prices-heading">
+        <h2 id="prices-heading">Prices</h2>
+        <div class="price-grid" id="price-grid"></div>
+        <p class="note" id="discount-note"></p>
+      </section>
+
+      <section id="trial" class="panel spotlight" aria-labelledby="trial-heading">
+        <h2 id="trial-heading">Book a trial class</h2>
+        <p>Try one Beginner class before you sign up for the term. A trial costs <span id="trial-price"></span>,
+          paid at the studio, and each person can book one.</p>
+        <form id="trial-form" novalidate>
+          <label for="trial-class">Class</label>
+          <select id="trial-class" required><option value="">Choose a Beginner class</option></select>
+          <div class="field-row">
+            <div class="field">
+              <label for="trial-name">Your name</label>
+              <input id="trial-name" autocomplete="name" maxlength="80" required>
+            </div>
+            <div class="field">
+              <label for="trial-email">Email</label>
+              <input id="trial-email" type="email" autocomplete="email" maxlength="120" required>
+            </div>
+          </div>
+          <p id="trial-error" class="error" role="alert" hidden></p>
+          <button type="submit" class="btn btn-gold">Book my trial</button>
+        </form>
+        <div id="trial-confirmation" class="confirmation" tabindex="-1" hidden></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p><strong>The Turning Floor</strong> · <span id="footer-address"></span> · <span id="footer-phone"></span></p>
+      <p class="muted">A fictional studio for the Open Agentic Web demonstration. <a href="policies.html">Policies</a></p>
+    </footer>
+  </body>
+</html>
