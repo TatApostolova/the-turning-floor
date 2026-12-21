@@ -9,7 +9,27 @@ The Turning Floor is not a real business. All classes, prices, people and polici
 
 ## Status
 
-Work in progress for the Cognizant Open Agentic Web Challenge (deadline 11 January 2027).
+Live at <https://the-turning-floor.vercel.app>. Unfinished: the site, the assistant, the
+three planners and the Lab all work, but the experiment the Lab exists for has not been run.
+
+Done:
+
+- the studio site, its five agent actions and the studio assistant;
+- the capability card for Plan my term and all three versions of it (code, agent, hybrid);
+- the Lab: 25 scenarios, code-only scoring, the comparison table and the gaps list;
+- unit tests for the rules, actions, planners and Lab scoring (`npm test`, all passing);
+- the deploy, which passes the Open Agentic Web conformance checker.
+
+Not done yet:
+
+- **No real AI run.** Only version B (code) has results. Versions A (agent) and C (hybrid)
+  have been checked end to end with a fake model, not a real one, so
+  `site/lab/results/recorded-run.json` is still empty and the comparison has no AI numbers.
+- **The card's open questions are still open.** Q1–Q4 in the capability card are meant to
+  be settled by what the Lab finds, which needs the run above.
+- **No outside testing.** Nobody but me has used the site or the assistant.
+- **The conformance check of a real model request** (P2) only reports INFO, because it was
+  run without an AI key.
 
 ## Layout
 
