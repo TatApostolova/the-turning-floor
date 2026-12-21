@@ -4,7 +4,7 @@
   "buildCommand": "",
   "installCommand": "",
   "outputDirectory": "site",
-  "trailingSlash": false,
+  "trailingSlash": true,
   "headers": [
     {
       "source": "/(agent-manifest\\.json|turning_floor_studio\\.network\\.json|links\\.json|agent-mcp\\.json)",
