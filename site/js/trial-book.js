@@ -23,29 +23,43 @@ export class TrialBook {
   }
 
   /**
+   * Checks a trial request against the studio's rules, without booking anything.
+   *
+   * :param request: classId, name, email.
+   * :return: {ok: true, cls, name, email} with the cleaned values, or {ok: false, field, reason}.
+   */
+  check({ classId, name, email }) {
+    const cls = findClass(classId);
+    const trimmedName = String(name || "").trim();
+    if (!trimmedName) return { ok: false, field: "name", reason: "Enter your name." };
+    if (trimmedName.length > 80) return { ok: false, field: "name", reason: "Enter a name of at most 80 characters." };
+    const trial = checkTrial(cls, email, this.trials);
+    if (!trial.ok) return trial;
+    return { ok: true, cls, name: trimmedName, email: String(email).trim().toLowerCase() };
+  }
+
+  /**
    * Books a trial class. Refuses, and changes nothing, when the rules say no.
    *
    * :param request: classId, name, email.
    * :return: {ok: true, booking} or {ok: false, field, reason}.
    */
-  book({ classId, name, email }) {
-    const cls = findClass(classId);
-    const trimmedName = String(name || "").trim();
-    if (!trimmedName) return { ok: false, field: "name", reason: "Enter your name." };
-    const check = checkTrial(cls, email, this.trials);
+  book(request) {
+    const check = this.check(request);
     if (!check.ok) return check;
+    const { cls } = check;
     const booking = {
       code: newCode(),
       classId: cls.id,
       className: className(cls),
       day: cls.day,
       start: cls.start,
-      name: trimmedName,
-      email: String(email).trim().toLowerCase(),
+      name: check.name,
+      email: check.email,
     };
     this.trials.push(booking);
     cls.spacesLeft -= 1;
-    for (const fn of this.listeners) fn();
+    for (const fn of this.listeners) fn(booking);
     return { ok: true, booking };
   }
 }

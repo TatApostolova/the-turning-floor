@@ -103,7 +103,7 @@ function setupTrialForm() {
     }
     error.hidden = true;
     form.reset();
-    showConfirmation(result.booking);
+    $("trial-confirmation").focus();
   });
 }
 
@@ -115,7 +115,6 @@ export function showConfirmation(booking) {
     el("p", { textContent: `${booking.className}, ${booking.day} at ${booking.start}. Please arrive ten minutes early and pay ${money(PRICES.trial)} at the front desk.` }),
   );
   box.hidden = false;
-  box.focus();
 }
 
 function init() {
@@ -133,7 +132,8 @@ function init() {
   renderPrices();
   renderTrialOptions();
   setupTrialForm();
-  trialBook.onChange(() => { renderTimetable(); renderTrialOptions(); });
+  // Bookings made by the assistant show on the page just as the form's own do.
+  trialBook.onChange(booking => { renderTimetable(); renderTrialOptions(); showConfirmation(booking); });
 }
 
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);

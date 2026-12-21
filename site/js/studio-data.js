@@ -79,3 +79,58 @@ export const STUDIO = {
   email: "hello@turningfloor.example",
   minimumAge: 16,
 };
+
+/**
+ * The studio's policies. policies.html is drawn from this list, and the assistant reads
+ * it through website_get_studio_info, so there is one copy.
+ */
+export const POLICIES = [
+  {
+    id: "missed-classes",
+    title: "Missed classes",
+    text: [
+      "If you miss a class on your term pass, you can make it up once in the same term, in another class of the same style at the same level or below, if it has a free place. Make-up classes cannot be carried into the next term.",
+    ],
+  },
+  {
+    id: "refunds",
+    title: "Refunds and transfers",
+    text: [
+      "You get a full refund if you cancel a term pass before the second week of term. After that, term passes are not refunded, but you can transfer the rest of your term to a friend once, by telling us before their first class.",
+      "Trial classes and drop-in classes are paid at the studio on the day and are not refunded.",
+    ],
+  },
+  {
+    id: "partners",
+    title: "Partners",
+    text: [
+      "Ballroom classes and the wedding first dance course need you to come with a partner. In salsa and swing, partners rotate during class, so you can come on your own. Contemporary is danced solo.",
+    ],
+  },
+  {
+    id: "levels",
+    title: "Levels",
+    text: [
+      "Improver classes expect a finished Beginner term in the same style, and Intermediate classes a finished Improver term, or similar experience elsewhere. If you are unsure, book a trial in the Beginner class or ask your teacher.",
+    ],
+  },
+  {
+    id: "age",
+    title: "Age",
+    text: ["Classes are for adults and young people aged 16 and over."],
+  },
+  {
+    id: "waiting-list",
+    title: "Waiting list",
+    text: [
+      "When a class is full, you can join its waiting list at the front desk. We offer free places in the order people joined, and hold each offer for two days.",
+    ],
+  },
+  {
+    id: "signing-up",
+    title: "Signing up and paying",
+    text: [
+      "Term passes, drop-in classes and the wedding course are bought and paid at the studio's front desk, by card or cash. Only trial classes can be booked on this website, and they are paid at the studio on the day.",
+    ],
+  },
+];

@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "turning_floor_studio",
+      "front_man": "studio_assistant",
+      "aliases": [
+        "turning_floor_studio",
+        "studio_assistant"
+      ],
+      "url": "turning_floor_studio"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}
