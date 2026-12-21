@@ -76,6 +76,37 @@ Version B runs as the page loads. A and C use the AI provider set up in the stud
 assistant's settings. To publish a recorded run, download the results from the Lab and
 save them as `site/lab/results/recorded-run.json`; the page re-scores them on load.
 
+## Deploy
+
+The site is static: `site/` is the whole website, and `vercel.json` sets Vercel to serve
+it as is, with no build step. The config also sends the headers the Open Agentic Web needs:
+
+- `Access-Control-Allow-Origin: *` on the public discovery files only (each
+  `agent-manifest.json`, network file, `links.json`, `agent-mcp.json` and `.well-known`
+  file, for the studio and both Lab planners), so other agent sites and tools can read them;
+- a locked-down `Content-Security-Policy` on `runtime/sandbox-worker.js`;
+- nothing that blocks framing, because other sites load `bridge/action-bridge.html` in a
+  hidden frame.
+
+To deploy from this folder with the Vercel CLI:
+
+```shell
+npx vercel login
+npx vercel --prod
+```
+
+Accept the defaults when it asks to set up the project. Or push the repository to
+GitHub and import it at vercel.com: the settings come from `vercel.json`.
+
+Then check the live site with the conformance checker, from the agentic-web repository:
+
+```shell
+node conformance/check_site.mjs https://<your-site>.vercel.app/
+```
+
+The visitor's AI key is kept in their own browser for the site's address, so it has to be
+set up again on the live site.
+
 ## Licence
 
 Apache-2.0. See [LICENSE](LICENSE).
