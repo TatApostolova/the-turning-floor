@@ -1,0 +1,73 @@
+{
+  "brand": "The Turning Floor Lab: hybrid planner",
+  "networks": [
+    {
+      "name": "term_planner_hybrid",
+      "front_man": "term_planner",
+      "hocon": "./term_planner_hybrid.network.json",
+      "description": "Version C of Plan my term: the AI weighs the goal, code finds plans that meet every rule. Used by the Lab.",
+      "tags": [
+        "dance-studio",
+        "fictional",
+        "lab"
+      ],
+      "sample_queries": [
+        "Plan my term: {\"experience\":{\"salsa\":\"beginner\"},\"availableDays\":[\"Monday\",\"Saturday\"],\"budget\":250,\"hasPartner\":false,\"goal\":\"Get better at salsa and meet people\",\"maxClasses\":2}"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://openrouter.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://openrouter.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Page-local read actions only."
+  },
+  "theme": {
+    "primary": "#3b1d48"
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "term_planner_hybrid",
+    "front_man": "term_planner",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "term_planner_hybrid",
+        "front_man": "term_planner",
+        "aliases": [
+          "term_planner_hybrid"
+        ],
+        "url": "term_planner_hybrid"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "actions": {
+    "version": 1,
+    "module": "../../js/planner/planner-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "rank_term_plans"
+    ]
+  }
+}

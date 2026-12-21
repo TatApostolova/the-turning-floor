@@ -1,0 +1,17 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "term_planner_hybrid",
+      "front_man": "term_planner",
+      "aliases": [
+        "term_planner_hybrid"
+      ],
+      "url": "term_planner_hybrid"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

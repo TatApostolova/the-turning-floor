@@ -1,0 +1,10 @@
+{
+  "networks": [
+    {
+      "name": "term_planner_hybrid"
+    }
+  ],
+  "actions": {
+    "version": 1
+  }
+}

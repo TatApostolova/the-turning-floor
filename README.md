@@ -47,6 +47,23 @@ Rebuild the network after changing the `.hocon` or the manifest:
 node <agentify-website skill>/scripts/build_network.mjs site/turning_floor_studio.hocon --manifest site/agent-manifest.json
 ```
 
+## Plan my term (proposed feature)
+
+The capability card, [docs/capability-card-plan-my-term.md](docs/capability-card-plan-my-term.md),
+defines the feature's inputs, output and rules. It is built three ways, all with the same
+input and output:
+
+- **B, code:** `site/js/planner/coded-planner.js`. No AI and no key.
+- **A, agent:** `site/lab/planner-agent/`, an agent network with the studio's read tools.
+- **C, hybrid:** `site/lab/planner-hybrid/`. The AI weighs the goal; code
+  (`rank_term_plans` in `site/js/planner/planner-actions.js`) finds the plans that meet
+  every rule.
+
+`site/js/planner/plan-spec.js` checks any plan against the card's hard rules. Each planner
+folder has its own manifest, so the studio assistant does not see these tools. Rebuild a
+planner network with `build_network.mjs <folder>/<name>.hocon --runtime site/runtime
+--manifest <folder>/agent-manifest.json`.
+
 ## Licence
 
 Apache-2.0. See [LICENSE](LICENSE).

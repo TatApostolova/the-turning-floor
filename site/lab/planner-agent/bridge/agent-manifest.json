@@ -1,0 +1,10 @@
+{
+  "networks": [
+    {
+      "name": "term_planner_agent"
+    }
+  ],
+  "actions": {
+    "version": 1
+  }
+}
