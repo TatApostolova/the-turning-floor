@@ -10,7 +10,7 @@ import { LlmClient } from "./llm.js";
 import { ToolSandbox } from "./sandbox.js";
 import { TraceBus } from "./trace.js";
 import { fetchManifest, fetchText, resolveUrl, RemoteRegistry } from "./remote.js";
-import { DeadlineClock, runAgent, toolFailure } from "./runner.js";
+import { DeadlineClock, runAgent, toolFailure, TURN_TIME_LIMIT_MS } from "./runner.js";
 import { McpClient } from "./mcp.js";
 import { fallbackModel, normalizeModelName } from "./model.js";
 import { interactionMessage } from "./cruse.js";
@@ -116,6 +116,10 @@ export class Engine {
     this.byokKey = byokKey || "";
     this.routerOverride = routerOverride || "";
     this.modelOverride = normalizeModelName(arguments[0] && arguments[0].modelOverride);
+    // The Turning Floor: the time each message gets, 90 seconds unless the page asks for
+    // more. Only the Lab does, for its agent version (see the README).
+    const limit = Number(arguments[0] && arguments[0].turnTimeLimitMs);
+    this.turnTimeLimitMs = Number.isFinite(limit) && limit > 0 ? limit : TURN_TIME_LIMIT_MS;
     this.registry = new RemoteRegistry({ trace: this.trace });
     this.sandbox = new ToolSandbox({ workerUrl: this.sandboxWorkerUrl, trace: this.trace });
     this.top = null; // {network, base, bundleUrl, manifest, llm}
@@ -583,7 +587,8 @@ export class Engine {
       maxCallsPerPeer: 1,
       agentCalls: 0,
       maxAgentCalls: 24,
-      deadline: Date.now() + 90_000,
+      timeLimitMs: this.turnTimeLimitMs,
+      deadline: Date.now() + this.turnTimeLimitMs,
     };
     // The message's model calls, here and in partner networks, stop at its deadline.
     composition.clock = new DeadlineClock(composition);

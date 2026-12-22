@@ -12,6 +12,12 @@ const RECORDED_RUN = "results/recorded-run.json";
 /** Seconds to wait between AI runs, and after a rate-limit error before one retry. */
 const PAUSE_MS = 1500;
 const RATE_LIMIT_WAIT_MS = 20000;
+/**
+ * Time each message gets. The site's assistant gets the runtime's 90 seconds; the Lab gives
+ * version A five minutes, because on slow free models it needs more than 90 seconds to plan.
+ * Each run records the limit it had, so the write-up can say which runs had longer.
+ */
+const TIME_LIMIT_MS = { A: 300_000, C: 90_000 };
 
 const state = {
   runs: [],        // results of runOne
@@ -102,6 +108,7 @@ async function makeEngine(version, setup) {
   const engine = new Engine({
     originUrl: new URL(`./${version.folder}`, location.href).href,
     byokKey: setup.key, routerOverride: setup.router, modelOverride: setup.model,
+    turnTimeLimitMs: TIME_LIMIT_MS[version.id],
   });
   await engine.loadTop();
   return engine;
@@ -151,7 +158,7 @@ async function runLab() {
               state.stopNote = " This model is still busy or out of free requests: pick another model in the Model list and run again.";
             }
           }
-          state.runs.push({ ...result, repeat });
+          state.runs.push(version.needsKey ? { ...result, repeat, timeLimitMs: TIME_LIMIT_MS[version.id] } : { ...result, repeat });
           progress.value = ++done;
           drawResults();
           if (version.needsKey) await sleep(PAUSE_MS);
@@ -205,7 +212,7 @@ function download() {
   const data = {
     recordedAt: new Date().toISOString(),
     model: setup?.model || "",
-    note: "The Turning Floor Lab results. Version B is recomputed on load.",
+    note: "The Turning Floor Lab results. Version B is recomputed on load. Each AI run's timeLimitMs is the time its message had (runs without one had the runtime's 90 seconds).",
     runs: state.runs.map(({ answer, ...r }) => ({ ...r, answer: answer?.slice(0, 4000) })),
   };
   const url = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: "application/json" }));

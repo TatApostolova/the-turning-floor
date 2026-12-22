@@ -41,8 +41,11 @@ Not done yet:
 - `site/turning_floor_studio.hocon` — the agent network (source). The build writes
   `turning_floor_studio.network.json`, `agent-mcp.json`, `.well-known/` and `bridge/`
   files from it; do not edit those by hand.
-- `site/runtime/` — the browser runtime, copied unchanged from the
-  [agentify-website skill](https://github.com/cognizant-ai-labs/agentic-web/tree/main/skills/agentify-website).
+- `site/runtime/` — the browser runtime, copied from the
+  [agentify-website skill](https://github.com/cognizant-ai-labs/agentic-web/tree/main/skills/agentify-website)
+  with one change: the time each message gets (90 seconds) is an `Engine` option,
+  `turnTimeLimitMs`, so the Lab can give version A longer. Its default is unchanged, and the
+  changed lines are marked "The Turning Floor" in `engine.js` and `runner.js`.
 - `tests/` — tests for the rules, the actions and the assistant. Run them with `npm test`
   (Node 22 or newer).
 
@@ -93,7 +96,10 @@ model calls, tokens and time from the runtime's trace. Where versions give diffe
 valid plans, the page lists a requirements gap with the question it raises.
 
 Version B runs as the page loads. A and C use the AI provider set up in the studio
-assistant's settings. To publish a recorded run, download the results from the Lab and
+assistant's settings; the Lab's Model list can swap in another free OpenRouter model. The
+assistant gives each message 90 seconds. The Lab gives version A five minutes, because on
+slow free models it needs longer than 90 seconds to plan, and each AI run records its limit
+as `timeLimitMs`. To publish a recorded run, download the results from the Lab and
 save them as `site/lab/results/recorded-run.json`; the page re-scores them on load.
 
 ## Deploy

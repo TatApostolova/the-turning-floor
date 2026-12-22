@@ -89,7 +89,7 @@ export function releaseRemoteBudget(composition, targetKey) {
 
 export function consumeAgentBudget(composition, now = Date.now()) {
   if (!composition) return null;
-  if (now >= composition.deadline) return "the 90-second query deadline was reached";
+  if (now >= composition.deadline) return `the ${limitSeconds(composition)}-second query deadline was reached`;
   if (composition.agentCalls >= composition.maxAgentCalls) {
     return `the per-query limit of ${composition.maxAgentCalls} agent invocations was reached`;
   }
@@ -99,6 +99,11 @@ export function consumeAgentBudget(composition, now = Date.now()) {
 
 // What the visitor reads when a message's 90 seconds run out before its agents finish.
 export const OUT_OF_TIME = "The agents did not finish within the 90 seconds each message gets. Try again, or if your AI model is slow, choose a faster one in ⚙ AI model settings.";
+// The Turning Floor: the default time each message gets. A page can ask for more
+// (Engine's turnTimeLimitMs); the messages then name that time.
+export const TURN_TIME_LIMIT_MS = 90_000;
+const limitSeconds = (composition) => Math.round((composition?.timeLimitMs || TURN_TIME_LIMIT_MS) / 1000);
+export const outOfTimeMessage = (composition) => OUT_OF_TIME.replace("90 seconds", `${limitSeconds(composition)} seconds`);
 
 // The message's deadline as a signal for its model calls, on this site and in partner
 // networks. It aborts when the agents' 90 seconds are up, so a model call still running
@@ -121,7 +126,7 @@ export class DeadlineClock {
     if (this.ended || this.signal.aborted) return;
     const left = this.composition.deadline - Date.now();
     if (left > 0) this.timer = setTimeout(() => this.resume(), left);
-    else this.controller.abort(new DOMException(OUT_OF_TIME, "TimeoutError"));
+    else this.controller.abort(new DOMException(outOfTimeMessage(this.composition), "TimeoutError"));
   }
 
   // Stop the clock, as while the visitor has a dialog open.
