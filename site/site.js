@@ -50,6 +50,10 @@ export class AssistantMount {
         sandboxWorkerUrl: new URL("runtime/sandbox-worker.js", siteBase).href,
       });
       AssistantMount.engine = booted.engine;
+      // An extra, so a failure here never stops the assistant.
+      import("./js/model-picker.js")
+        .then(({ addFreeModelPicker }) => addFreeModelPicker(document.querySelector("#agent-app")))
+        .catch(error => console.error("Free model list failed", error));
       AssistantMount.defaultReview = booted.engine.onActionConfirm;
       booted.engine.onActionConfirm = AssistantMount.review;
       AssistantMount.defaultConsent = booted.engine.onConsent;

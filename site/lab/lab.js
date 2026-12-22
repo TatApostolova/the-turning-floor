@@ -1,6 +1,7 @@
 // The Lab page: runs the scenarios, shows the comparison and the requirements gaps.
 import { Engine } from "../runtime/index.js";
 import { loadTabByokSetup } from "../runtime/byok.js";
+import { freeToolModels, isOpenRouter } from "../js/free-models.js";
 import { findClass, className } from "../js/studio-rules.js";
 import { HARD_RULES } from "../js/planner/plan-spec.js";
 import { SCENARIOS } from "./scenarios.js";
@@ -69,39 +70,6 @@ function keySetup() {
 // ---------- Model list ----------
 
 const MODEL_ITEM = "turning-floor-lab-model";
-/** Shown if OpenRouter's model list can't be read. Free models come and go. */
-const FALLBACK_FREE_MODELS = [
-  "z-ai/glm-5.3:free",
-  "nvidia/nemotron-3-ultra-550b-a55b:free",
-  "google/gemma-4-26b-a4b-it:free",
-  "google/gemma-4-31b-it:free",
-];
-
-const isOpenRouter = router => { try { return new URL(router).hostname === "openrouter.ai"; } catch { return false; } };
-
-/**
- * OpenRouter's free models that can call tools, read from its public model list (no key
- * sent). Leaves out "~" names, which move to a newer model without notice, so a recorded
- * run always names the model it used.
- */
-let freeModelList = null;
-async function freeToolModels() {
-  freeModelList ||= loadFreeToolModels();
-  return freeModelList;
-}
-async function loadFreeToolModels() {
-  try {
-    const response = await fetch("https://openrouter.ai/api/v1/models", { cache: "no-store" });
-    if (!response.ok) throw new Error(String(response.status));
-    const ids = ((await response.json()).data || [])
-      .filter(m => m.id?.endsWith(":free") && !m.id.startsWith("~") && (m.supported_parameters || []).includes("tools"))
-      .map(m => m.id).sort();
-    return ids.length ? ids : FALLBACK_FREE_MODELS;
-  } catch {
-    return FALLBACK_FREE_MODELS;
-  }
-}
-
 /** Fills the Model list when the tab's setup uses OpenRouter; otherwise hides it. */
 async function drawModelPick() {
   const setup = loadTabByokSetup();
