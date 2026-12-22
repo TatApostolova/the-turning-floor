@@ -58,9 +58,64 @@ function drawIntro() {
   for (const s of SCENARIOS) pick.append(h("option", { value: s.id }, s.title));
 }
 
+/** The setup applied in this tab, with the model chosen in the Lab's Model list, if any. */
 function keySetup() {
   const setup = loadTabByokSetup();
-  return setup.key ? setup : null;
+  if (!setup.key) return null;
+  const chosen = $("model-pick").value;
+  return chosen ? { ...setup, model: chosen } : setup;
+}
+
+// ---------- Model list ----------
+
+const MODEL_ITEM = "turning-floor-lab-model";
+/** Shown if OpenRouter's model list can't be read. Free models come and go. */
+const FALLBACK_FREE_MODELS = [
+  "z-ai/glm-5.3:free",
+  "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "google/gemma-4-26b-a4b-it:free",
+  "google/gemma-4-31b-it:free",
+];
+
+const isOpenRouter = router => { try { return new URL(router).hostname === "openrouter.ai"; } catch { return false; } };
+
+/**
+ * OpenRouter's free models that can call tools, read from its public model list (no key
+ * sent). Leaves out "~" names, which move to a newer model without notice, so a recorded
+ * run always names the model it used.
+ */
+let freeModelList = null;
+async function freeToolModels() {
+  freeModelList ||= loadFreeToolModels();
+  return freeModelList;
+}
+async function loadFreeToolModels() {
+  try {
+    const response = await fetch("https://openrouter.ai/api/v1/models", { cache: "no-store" });
+    if (!response.ok) throw new Error(String(response.status));
+    const ids = ((await response.json()).data || [])
+      .filter(m => m.id?.endsWith(":free") && !m.id.startsWith("~") && (m.supported_parameters || []).includes("tools"))
+      .map(m => m.id).sort();
+    return ids.length ? ids : FALLBACK_FREE_MODELS;
+  } catch {
+    return FALLBACK_FREE_MODELS;
+  }
+}
+
+/** Fills the Model list when the tab's setup uses OpenRouter; otherwise hides it. */
+async function drawModelPick() {
+  const setup = loadTabByokSetup();
+  const label = $("model-label"), pick = $("model-pick");
+  if (!setup.key || !isOpenRouter(setup.router || "https://openrouter.ai/api/v1")) { label.hidden = true; pick.value = ""; return; }
+  const own = setup.model || "";
+  const free = (await freeToolModels()).filter(id => id !== own);
+  pick.replaceChildren(
+    h("option", { value: "" }, own ? `${own} (your setup)` : "Your setup's model"),
+    h("optgroup", { label: "Free, can call tools" }, ...free.map(id => h("option", { value: id }, id))));
+  const saved = localStorage.getItem(MODEL_ITEM) || "";
+  pick.value = free.includes(saved) ? saved : "";
+  label.hidden = false;
+  drawKeyStatus();
 }
 
 function drawKeyStatus() {
@@ -97,7 +152,7 @@ async function runLab() {
   const versions = chosen.filter(v => !v.needsKey || setup);
   if (!versions.length) return;
 
-  state.running = true; state.stopping = false;
+  state.running = true; state.stopping = false; state.stopNote = "";
   $("run-btn").disabled = true; $("stop-btn").disabled = false;
   const progress = $("run-progress");
   const total = versions.length * scenarios.length * repeats;
@@ -123,6 +178,10 @@ async function runLab() {
             $("run-status").textContent = "The provider asked us to slow down. Waiting 20 seconds, then trying once more.";
             await sleep(RATE_LIMIT_WAIT_MS);
             result = await runOne(version, scenario, engines[version.id]);
+            if (result.error && /429|rate.?limit/i.test(result.error) && !state.stopping) {
+              state.stopping = true;
+              state.stopNote = " This model is still busy or out of free requests: pick another model in the Model list and run again.";
+            }
           }
           state.runs.push({ ...result, repeat });
           progress.value = ++done;
@@ -131,7 +190,7 @@ async function runLab() {
         }
       }
     }
-    $("run-status").textContent = state.stopping ? `Stopped after ${done} of ${total} runs.` : `Finished ${done} runs.`;
+    $("run-status").textContent = state.stopping ? `Stopped after ${done} of ${total} runs.${state.stopNote || ""}` : `Finished ${done} runs.`;
   } catch (err) {
     $("run-status").textContent = `The run stopped: ${err?.message || err}`;
   } finally {
@@ -282,6 +341,8 @@ function drawResults() {
 async function start() {
   drawIntro();
   drawKeyStatus();
+  drawModelPick();
+  $("model-pick").addEventListener("change", event => { localStorage.setItem(MODEL_ITEM, event.target.value); drawKeyStatus(); });
   await runCodeVersion();
   await loadRecordedRun();
   drawResults();
@@ -294,7 +355,7 @@ async function start() {
     try { applyResults(JSON.parse(await file.text()), `Loaded from ${file.name}`); } catch { $("run-status").textContent = "That file is not a Lab results file."; }
     drawResults();
   });
-  window.addEventListener("focus", drawKeyStatus);
+  window.addEventListener("focus", () => { if (!state.running) drawModelPick(); else drawKeyStatus(); });
 }
 
 start();
