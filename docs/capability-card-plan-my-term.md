@@ -71,6 +71,25 @@ on a scenario and no rule above decides it.
 | Q2 | If the goal is a wedding first dance but the visitor has no partner, should the plan be empty, or offer solo preparation? |
 | Q3 | Should a plan include a full class, with a note to join its waiting list? H4 says no. |
 | Q4 | Can an experienced dancer choose to repeat a lower level? S2 prefers moving up, but the visitor may want a refresher. |
+| Q5 | Should a plan for someone under 16 be refused? The studio's minimum age is 16, but no input or rule here covers age. |
+| Q6 | When the visitor asks for a style the studio does not teach, should the plan offer the nearest style, and must it say so? |
+| Q7 | When the goal names no style or purpose, how should the plan choose? |
+| Q8 | When the style the visitor wants is full or closed to them, should the plan offer another style or stay empty? |
+
+### What the Lab showed
+
+From the recorded run and its repeats, December 2026. This is evidence for the decisions, not the decisions.
+
+| Id | Evidence |
+| --- | --- |
+| Q1 | All three versions planned back-to-back classes for the visitor who wanted a full Thursday evening. |
+| Q2 | B gave an empty plan. A gave no plan in five minutes. C gave no plan, then, when repeated, Swing Beginner once and an empty plan once. |
+| Q3 | No version offered the full class, as H4 requires. None mentioned its waiting list. |
+| Q4 | For a couple wanting a refresher, B and C chose Beginner and A chose Improver. |
+| Q5 | Asked for classes for a 12-year-old, B and C both offered Salsa Beginner. No rule marks that as wrong. |
+| Q6 | Asked for bachata, B and C both offered Salsa Beginner, and neither said that bachata is not taught. |
+| Q7 | The three versions gave three different valid plans. |
+| Q8 | When the salsa class a visitor wanted was full, A offered Contemporary Beginner; B and C gave an empty plan. |
 
 ## Three versions
 

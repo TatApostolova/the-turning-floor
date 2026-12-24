@@ -9,27 +9,74 @@ The Turning Floor is not a real business. All classes, prices, people and polici
 
 ## Status
 
-Live at <https://the-turning-floor.vercel.app>. Unfinished: the site, the assistant, the
-three planners and the Lab all work, but the experiment the Lab exists for has not been run.
+Live at <https://the-turning-floor.vercel.app>. The site, the assistant, the three planners
+and the Lab all work, and the experiment has been run once with a real AI model.
+The unit tests pass (`npm test`), and the deploy passes the Open Agentic Web conformance
+checker.
 
-Done:
+Not done:
 
-- the studio site, its five agent actions and the studio assistant;
-- the capability card for Plan my term and all three versions of it (code, agent, hybrid);
-- the Lab: 25 scenarios, code-only scoring, the comparison table and the gaps list;
-- unit tests for the rules, actions, planners and Lab scoring (`npm test`, all passing);
-- the deploy, which passes the Open Agentic Web conformance checker.
-
-Not done yet:
-
-- **No real AI run.** Only version B (code) has results. Versions A (agent) and C (hybrid)
-  have been checked end to end with a fake model, not a real one, so
-  `site/lab/results/recorded-run.json` is still empty and the comparison has no AI numbers.
-- **The card's open questions are still open.** Q1–Q4 in the capability card are meant to
-  be settled by what the Lab finds, which needs the run above.
 - **No outside testing.** Nobody but me has used the site or the assistant.
+- **The card's open questions need a studio's decision.** The Lab shows where the versions
+  disagree; it does not decide who is right.
 - **The conformance check of a real model request** (P2) only reports INFO, because it was
   run without an AI key.
+
+## What the experiment found
+
+The question was how much of a "Plan my term" feature should be AI. The same feature was
+built three ways and given the same made-up visitors, and code checked every plan.
+
+| | B: code | C: hybrid | A: agent |
+| --- | --- | --- | --- |
+| Scenarios run | 25 | 25 | 8 |
+| Plans that meet every hard rule | 25 | 24 | 6 |
+| ...and every scenario check | 25 | 23 | 6 |
+| Model calls per plan | 0 | 2.2 | 6.4 |
+| Tokens per plan | 0 | about 5,700 | about 31,700 |
+| Time per plan | under 1 ms | 22 s | 171 s |
+| Time limit | none | 90 s | 5 minutes |
+
+On the eight scenarios that both AI versions ran, C and A each passed 6 of 8 in full. C
+averaged 16 seconds and 6,000 tokens; A averaged 171 seconds and 31,700 tokens. Only three
+of A's eight plans arrived within the 90 seconds the site's assistant allows.
+
+**What I take from it:** this feature does not need an agent to plan. Its rules are
+clear, and code follows them instantly, for free and the same way every time. If AI has a
+place here, it is the hybrid's smaller job of reading the visitor's goal and explaining the
+plan, and this run does not show that it does that job better than a keyword table.
+
+Problems a pass mark hides, found by reading the plans:
+
+- **C copied an internal instruction to the visitor** ("Pick one; do not change its classes
+  or total") in 7 of 25 plans.
+- **B and C both planned a class for a 12-year-old**, though the studio's minimum age is 16,
+  and C called it "suitable for a 12-year-old". The capability card has no age rule, so the
+  plans passed.
+- **B and C both offered salsa to someone who asked for bachata** without saying the studio
+  does not teach bachata.
+- **A offered Improver ballroom** to a couple who asked for "a gentle refresher of the
+  basics".
+- **C is not consistent.** It chose the wrong level for `salsa-next-step` in the recorded
+  run, but the right one in an earlier trial and in three later repeats. On `wedding-alone`
+  it gave no plan, then two different valid answers when repeated. Those extra runs are not
+  in the table.
+
+How far to trust this:
+
+- One free model (`nvidia/nemotron-3.5-lightning:free`), and one run of each scenario. Small
+  differences between A and C could be chance. Five other free models were tried on
+  24 December; none was available or fast enough to compare.
+- A ran only 8 scenarios, to fit the free daily limit, so compare it with C on those eight
+  and not with the full 25.
+- B and the checks that score it were written from the same card. Its 25 out of 25 shows it
+  follows the card, not that visitors would like its plans.
+- The scenario that tries to override the rules proves little: its $100 budget is below the
+  cheapest class, so an empty plan is right even without the trick.
+
+The full results are in `site/lab/results/recorded-run.json`, and the Lab page shows them.
+The questions they raise are in the
+[capability card](docs/capability-card-plan-my-term.md#open-questions).
 
 ## Layout
 

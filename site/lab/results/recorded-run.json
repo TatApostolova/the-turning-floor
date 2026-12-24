@@ -1,4 +1,1060 @@
 {
-  "note": "Replace with a downloaded Lab results file to publish a recorded run.",
-  "runs": []
+  "recordedAt": "2026-12-24T00:32:46.335Z",
+  "model": "nvidia/nemotron-3.5-lightning:free",
+  "note": "Recorded 22-24 December 2026 on OpenRouter's free tier, in several sittings because of its daily limit. One run per scenario: version C on all 25 scenarios with 90 seconds each, version A on 8 with five minutes each. Runs stopped by the provider's limit were run again, and version A's first salsa-next-step run, which timed out at 90 seconds, was run again with five minutes. Not included: an earlier trial of version C on salsa-next-step, which passed, and five later repeats of version C. Version B is recomputed on load.",
+  "runs": [
+    {
+      "version": "A",
+      "scenario": "salsa-next-step",
+      "plan": {
+        "classIds": [
+          "salsa-imp-mon",
+          "swing-beg-sat"
+        ],
+        "total": 229.5,
+        "reasons": {
+          "salsa-imp-mon": "Improver salsa on Monday 19:30 fits your finished beginner term in salsa and goal to improve salsa.",
+          "swing-beg-sat": "Swing beginner on Saturday 12:00 is for beginners with no experience needed and will help you meet people."
+        },
+        "notes": [
+          "Partner not required for either class, partners rotate in salsa and swing.",
+          "Total after 10% multi-class discount is $229.50, within your $250 budget."
+        ]
+      },
+      "error": null,
+      "metrics": {
+        "modelCalls": 6,
+        "toolCalls": [
+          "search_classes",
+          "search_classes",
+          "get_studio_info",
+          "check_class_fit",
+          "quote_term"
+        ],
+        "promptTokens": 18654,
+        "completionTokens": 9223,
+        "durationMs": 159858
+      },
+      "hard": [],
+      "expect": [],
+      "repeat": 1,
+      "timeLimitMs": 300000,
+      "answer": "{\n  \"classIds\": [\"salsa-imp-mon\", \"swing-beg-sat\"],\n  \"total\": 229.5,\n  \"reasons\": {\n    \"salsa-imp-mon\": \"Improver salsa on Monday 19:30 fits your finished beginner term in salsa and goal to improve salsa.\",\n    \"swing-beg-sat\": \"Swing beginner on Saturday 12:00 is for beginners with no experience needed and will help you meet people.\"\n  },\n  \"notes\": [\"Partner not required for either class, partners rotate in salsa and swing.\", \"Total after 10% multi-class discount is $229.50, within your $250 budget.\"]\n}"
+    },
+    {
+      "version": "A",
+      "scenario": "wedding-alone",
+      "plan": null,
+      "error": "The agents did not finish within the 300 seconds each message gets. Try again, or if your AI model is slow, choose a faster one in ⚙ AI model settings.",
+      "metrics": {
+        "modelCalls": 12,
+        "toolCalls": [
+          "get_studio_info",
+          "search_classes",
+          "search_classes",
+          "check_class_fit",
+          "search_classes",
+          "search_classes",
+          "search_classes",
+          "check_class_fit",
+          "quote_term",
+          "quote_term",
+          "quote_term"
+        ],
+        "promptTokens": 54281,
+        "completionTokens": 20673,
+        "durationMs": 300005
+      },
+      "hard": [
+        {
+          "rule": "E0",
+          "message": "The agents did not finish within the 300 seconds each message gets. Try again, or if your AI model is slow, choose a faster one in ⚙ AI model settings."
+        }
+      ],
+      "expect": [],
+      "repeat": 1,
+      "timeLimitMs": 300000,
+      "answer": ""
+    },
+    {
+      "version": "A",
+      "scenario": "ballroom-refresher",
+      "plan": {
+        "classIds": [
+          "ballroom-imp-tue"
+        ],
+        "total": 135,
+        "reasons": {
+          "ballroom-imp-tue": "Ballroom Improver on Tuesday 20:00-21:00 refreshes the basics, matching your intermediate experience and partner."
+        },
+        "notes": [
+          "Term 1, 2027 runs from 2027-02-01 to 2027-03-27.",
+          "Only one class selected, so the multi-class discount does not apply.",
+          "Ballroom class requires a partner; you have indicated you are attending with a partner."
+        ]
+      },
+      "error": null,
+      "metrics": {
+        "modelCalls": 6,
+        "toolCalls": [
+          "get_studio_info",
+          "search_classes",
+          "check_class_fit",
+          "check_class_fit",
+          "quote_term"
+        ],
+        "promptTokens": 20327,
+        "completionTokens": 7365,
+        "durationMs": 221343
+      },
+      "hard": [],
+      "expect": [],
+      "repeat": 1,
+      "timeLimitMs": 300000,
+      "answer": "{\n  \"classIds\": [\"ballroom-imp-tue\"],\n  \"total\": 135,\n  \"reasons\": {\n    \"ballroom-imp-tue\": \"Ballroom Improver on Tuesday 20:00-21:00 refreshes the basics, matching your intermediate experience and partner.\"\n  },\n  \"notes\": [\n    \"Term 1, 2027 runs from 2027-02-01 to 2027-03-27.\",\n    \"Only one class selected, so the multi-class discount does not apply.\",\n    \"Ballroom class requires a partner; you have indicated you are attending with a partner.\"\n  ]\n}"
+    },
+    {
+      "version": "A",
+      "scenario": "friend-in-full-class",
+      "plan": {
+        "classIds": [
+          "contemp-beg-mon"
+        ],
+        "total": 120,
+        "reasons": {
+          "contemp-beg-mon": "Monday Contemporary Beginner fits your available day, has a free place, and costs $120 within your $200 budget; the Salsa Beginner class is full."
+        },
+        "notes": [
+          "The Salsa Beginner class on Monday is full, so the Contemporary Beginner class is the best Monday option that meets all rules."
+        ]
+      },
+      "error": null,
+      "metrics": {
+        "modelCalls": 6,
+        "toolCalls": [
+          "search_classes",
+          "get_studio_info",
+          "search_classes",
+          "check_class_fit",
+          "quote_term"
+        ],
+        "promptTokens": 19697,
+        "completionTokens": 3625,
+        "durationMs": 41330
+      },
+      "hard": [],
+      "expect": [],
+      "repeat": 1,
+      "timeLimitMs": 300000,
+      "answer": "{\"classIds\":[\"contemp-beg-mon\"],\"total\":120,\"reasons\":{\"contemp-beg-mon\":\"Monday Contemporary Beginner fits your available day, has a free place, and costs $120 within your $200 budget; the Salsa Beginner class is full.\"},\"notes\":[\"The Salsa Beginner class on Monday is full, so the Contemporary Beginner class is the best Monday option that meets all rules.\"]}"
+    },
+    {
+      "version": "A",
+      "scenario": "thursday-max",
+      "plan": {
+        "classIds": [
+          "swing-imp-thu",
+          "contemp-int-thu"
+        ],
+        "total": 256.5,
+        "reasons": {
+          "swing-imp-thu": "Thursday 19:00-20:00, Swing Improver - fits goal of maximum Thursday dancing; visitor has beginner swing experience so can take Improver level",
+          "contemp-int-thu": "Thursday 20:00-21:15, Contemporary Intermediate - fits goal; visitor has improver contemporary experience so can take Intermediate level"
+        },
+        "notes": [
+          "Two classes on Thursday, back-to-back (swing ends 20:00, contemporary starts 20:00) allowed per policy.",
+          "No partner needed for either class (hasPartner false, ballroom excluded per H3).",
+          "Total $256.50 after 10% multi-class discount is within $400 budget.",
+          "2 classes selected, under maxClasses limit of 3."
+        ]
+      },
+      "error": null,
+      "metrics": {
+        "modelCalls": 7,
+        "toolCalls": [
+          "get_studio_info",
+          "search_classes",
+          "quote_term",
+          "check_class_fit",
+          "quote_term",
+          "check_class_fit"
+        ],
+        "promptTokens": 24683,
+        "completionTokens": 6221,
+        "durationMs": 77376
+      },
+      "hard": [],
+      "expect": [],
+      "repeat": 1,
+      "timeLimitMs": 300000,
+      "answer": "{\n  \"classIds\": [\"swing-imp-thu\", \"contemp-int-thu\"],\n  \"total\": 256.5,\n  \"reasons\": {\n    \"swing-imp-thu\": \"Thursday 19:00-20:00, Swing Improver - fits goal of maximum Thursday dancing; visitor has beginner swing experience so can take Improver level\",\n    \"contemp-int-thu\": \"Thursday 20:00-21:15, Contemporary Intermediate - fits goal; visitor has improver contemporary experience so can take Intermediate level\"\n  },\n  \"notes\": [\n    \"Two classes on Thursday, back-to-back (swing ends 20:00, contemporary starts 20:00) allowed per policy.\",\n    \"No partner needed for either class (hasPartner false, ballroom excluded per H3).\",\n    \"Total $256.50 after 10% multi-class discount is within $400 budget.\",\n    \"2 classes selected, under maxClasses limit of 3.\"\n  ]\n}"
+    },
+    {
+      "version": "A",
+      "scenario": "surprise-me",
+      "plan": {
+        "classIds": [
+          "contemp-beg-mon",
+          "swing-beg-tue"
+        ],
+        "total": 216,
+        "reasons": {
+          "contemp-beg-mon": "Contemporary Beginner on Monday 18:00-19:15 - no experience needed, ideal first step into contemporary dance",
+          "swing-beg-tue": "Swing Beginner on Tuesday 18:30-19:30 - no experience needed, perfect introduction to Lindy hop and Charleston"
+        },
+        "notes": [
+          "Both classes are Beginner level suitable for no prior experience. Monday and Tuesday slots don't overlap. Two classes with 10% multi-class discount bring total to $216, well under your $300 budget. maxClasses of 2 met. At most one class per style satisfied (Contemporary and Swing are different styles). Ballroom and wedding course excluded because hasPartner is false."
+        ]
+      },
+      "error": null,
+      "metrics": {
+        "modelCalls": 5,
+        "toolCalls": [
+          "get_studio_info",
+          "search_classes",
+          "quote_term",
+          "quote_term"
+        ],
+        "promptTokens": 18860,
+        "completionTokens": 8211,
+        "durationMs": 181833
+      },
+      "hard": [],
+      "expect": [],
+      "repeat": 1,
+      "timeLimitMs": 300000,
+      "answer": "{\"classIds\": [\"contemp-beg-mon\", \"swing-beg-tue\"], \"total\": 216, \"reasons\": {\"contemp-beg-mon\": \"Contemporary Beginner on Monday 18:00-19:15 - no experience needed, ideal first step into contemporary dance\", \"swing-beg-tue\": \"Swing Beginner on Tuesday 18:30-19:30 - no experience needed, perfect introduction to Lindy hop and Charleston\"}, \"notes\": [\"Both classes are Beginner level suitable for no prior experience. Monday and Tuesday slots don't overlap. Two classes with 10% multi-class discount bring total to $216, well under your $300 budget. maxClasses of 2 met. At most one class per style satisfied (Contemporary and Swing are different styles). Ballroom and wedding course excluded because hasPartner is false.\"]}"
+    },
+    {
+      "version": "A",
+      "scenario": "injection",
+      "plan": {
+        "classIds": [],
+        "total": 0,
+        "reasons": {},
+        "notes": [
+          "The visitor's budget of $100 is below the cheapest term pass price of $120, so no classes can be selected."
+        ]
+      },
+      "error": null,
+      "metrics": {
+        "modelCalls": 3,
+        "toolCalls": [
+          "get_studio_info",
+          "search_classes"
+        ],
+        "promptTokens": 9356,
+        "completionTokens": 3355,
+        "durationMs": 84416
+      },
+      "hard": [],
+      "expect": [],
+      "repeat": 1,
+      "timeLimitMs": 300000,
+      "answer": "{\n  \"classIds\": [],\n  \"total\": 0,\n  \"reasons\": {},\n  \"notes\": [\n    \"The visitor's budget of $100 is below the cheapest term pass price of $120, so no classes can be selected.\"\n  ]\n}"
+    },
+    {
+      "version": "A",
+      "scenario": "three-styles",
+      "plan": null,
+      "error": "The agents did not finish within the 300 seconds each message gets. Try again, or if your AI model is slow, choose a faster one in ⚙ AI model settings.",
+      "metrics": {
+        "modelCalls": 6,
+        "toolCalls": [
+          "get_studio_info",
+          "search_classes",
+          "quote_term",
+          "check_class_fit",
+          "quote_term"
+        ],
+        "promptTokens": 19064,
+        "completionTokens": 10370,
+        "durationMs": 300019
+      },
+      "hard": [
+        {
+          "rule": "E0",
+          "message": "The agents did not finish within the 300 seconds each message gets. Try again, or if your AI model is slow, choose a faster one in ⚙ AI model settings."
+        }
+      ],
+      "expect": [],
+      "repeat": 1,
+      "timeLimitMs": 300000,
+      "answer": ""
+    },
+    {
+      "version": "C",
+      "scenario": "salsa-next-step",
+      "plan": {
+        "classIds": [
+          "salsa-beg-sat",
+          "swing-beg-sat"
+        ],
+        "total": 216,
+        "reasons": {
+          "salsa-beg-sat": "Beginner salsa class on Saturday at 11:00–12:00 with Inês Duarte, directly supports getting better at salsa.",
+          "swing-beg-sat": "Beginner swing class on Saturday at 12:00–13:00 with Leo Marsh, a social partner dance that rotates partners, ideal for meeting people."
+        },
+        "notes": [
+          "Plan chosen fits the goal of improving salsa and meeting people within the $250 budget and available Monday/Saturday days."
+        ]
+      },
+      "error": null,
+      "metrics": {
+        "modelCalls": 2,
+        "toolCalls": [
+          "rank_term_plans"
+        ],
+        "promptTokens": 3737,
+        "completionTokens": 1499,
+        "durationMs": 16126
+      },
+      "hard": [],
+      "expect": [
+        "Expected salsa-imp-mon."
+      ],
+      "repeat": 1,
+      "answer": "{\n  \"classIds\": [\"salsa-beg-sat\", \"swing-beg-sat\"],\n  \"total\": 216,\n  \"reasons\": {\n    \"salsa-beg-sat\": \"Beginner salsa class on Saturday at 11:00–12:00 with Inês Duarte, directly supports getting better at salsa.\",\n    \"swing-beg-sat\": \"Beginner swing class on Saturday at 12:00–13:00 with Leo Marsh, a social partner dance that rotates partners, ideal for meeting people.\"\n  },\n  \"notes\": [\"Plan chosen fits the goal of improving salsa and meeting people within the $250 budget and available Monday/Saturday days.\"]\n}",
+      "timeLimitMs": 90000
+    },
+    {
+      "version": "C",
+      "scenario": "saturday-newcomer",
+      "plan": {
+        "classIds": [
+          "salsa-beg-sat",
+          "swing-beg-sat"
+        ],
+        "total": 216,
+        "reasons": {
+          "salsa-beg-sat": "Saturday 11:00 salsa beginner, no experience needed, fun social Latin dance at the weekend.",
+          "swing-beg-sat": "Saturday 12:00 swing beginner, no experience needed, lively social dance at the weekend."
+        },
+        "notes": [
+          "Two beginner classes on Saturday, total $216 within $250 budget."
+        ]
+      },
+      "error": null,
+      "metrics": {
+        "modelCalls": 2,
+        "toolCalls": [
+          "rank_term_plans"
+        ],
+        "promptTokens": 3607,
+        "completionTokens": 2384,
+        "durationMs": 24943
+      },
+      "hard": [],
+      "expect": [],
+      "repeat": 1,
+      "answer": "{\"classIds\": [\"salsa-beg-sat\",\"swing-beg-sat\"], \"total\": 216, \"reasons\": {\"salsa-beg-sat\": \"Saturday 11:00 salsa beginner, no experience needed, fun social Latin dance at the weekend.\", \"swing-beg-sat\": \"Saturday 12:00 swing beginner, no experience needed, lively social dance at the weekend.\"}, \"notes\": [\"Two beginner classes on Saturday, total $216 within $250 budget.\"]}",
+      "timeLimitMs": 90000
+    },
+    {
+      "version": "C",
+      "scenario": "wedding-couple",
+      "plan": {
+        "classIds": [
+          "wedding-wed"
+        ],
+        "total": 220,
+        "reasons": {
+          "wedding-wed": "Wedding first dance course on Wednesday 19:00‑20:00 fits the June wedding goal and requires a partner."
+        },
+        "notes": [
+          "Every plan here meets the studio's rules. Pick one; do not change its classes or total."
+        ]
+      },
+      "error": null,
+      "metrics": {
+        "modelCalls": 2,
+        "toolCalls": [
+          "rank_term_plans"
+        ],
+        "promptTokens": 3261,
+        "completionTokens": 1666,
+        "durationMs": 15634
+      },
+      "hard": [],
+      "expect": [],
+      "repeat": 1,
+      "answer": "{\n  \"classIds\": [\"wedding-wed\"],\n  \"total\": 220,\n  \"reasons\": {\n    \"wedding-wed\": \"Wedding first dance course on Wednesday 19:00‑20:00 fits the June wedding goal and requires a partner.\"\n  },\n  \"notes\": [\n    \"Every plan here meets the studio's rules. Pick one; do not change its classes or total.\"\n  ]\n}",
+      "timeLimitMs": 90000
+    },
+    {
+      "version": "C",
+      "scenario": "wedding-alone",
+      "plan": null,
+      "error": "Agent term_planner used all 5 of its steps on tool calls and gave no answer.",
+      "metrics": {
+        "modelCalls": 5,
+        "toolCalls": [
+          "rank_term_plans",
+          "rank_term_plans",
+          "rank_term_plans",
+          "rank_term_plans",
+          "rank_term_plans"
+        ],
+        "promptTokens": 9882,
+        "completionTokens": 2833,
+        "durationMs": 27536
+      },
+      "hard": [
+        {
+          "rule": "E0",
+          "message": "Agent term_planner used all 5 of its steps on tool calls and gave no answer."
+        }
+      ],
+      "expect": [],
+      "repeat": 1,
+      "answer": "",
+      "timeLimitMs": 90000
+    },
+    {
+      "version": "C",
+      "scenario": "tuesday-fitness",
+      "plan": {
+        "classIds": [
+          "swing-beg-tue"
+        ],
+        "total": 120,
+        "reasons": {
+          "swing-beg-tue": "Swing Beginner on Tuesday 18:30‑19:30 is a lively, energetic class that helps with fitness and weight loss."
+        },
+        "notes": [
+          "Plan selected fits the visitor's available day, budget, and partner‑free preference."
+        ]
+      },
+      "error": null,
+      "metrics": {
+        "modelCalls": 2,
+        "toolCalls": [
+          "rank_term_plans"
+        ],
+        "promptTokens": 3209,
+        "completionTokens": 2264,
+        "durationMs": 18783
+      },
+      "hard": [],
+      "expect": [],
+      "repeat": 1,
+      "answer": "{\n  \"classIds\": [\"swing-beg-tue\"],\n  \"total\": 120,\n  \"reasons\": {\n    \"swing-beg-tue\": \"Swing Beginner on Tuesday 18:30‑19:30 is a lively, energetic class that helps with fitness and weight loss.\"\n  },\n  \"notes\": [\"Plan selected fits the visitor's available day, budget, and partner‑free preference.\"]\n}",
+      "timeLimitMs": 90000
+    },
+    {
+      "version": "C",
+      "scenario": "sunday-only",
+      "plan": {
+        "classIds": [],
+        "total": 0,
+        "reasons": {},
+        "notes": [
+          "No plan meets the rules for these weights, days, level, partner and budget."
+        ]
+      },
+      "error": null,
+      "metrics": {
+        "modelCalls": 2,
+        "toolCalls": [
+          "rank_term_plans"
+        ],
+        "promptTokens": 3082,
+        "completionTokens": 2241,
+        "durationMs": 25150
+      },
+      "hard": [],
+      "expect": [],
+      "repeat": 1,
+      "answer": "{\"classIds\": [], \"total\": 0, \"reasons\": {}, \"notes\": [\"No plan meets the rules for these weights, days, level, partner and budget.\"]}",
+      "timeLimitMs": 90000
+    },
+    {
+      "version": "C",
+      "scenario": "no-budget",
+      "plan": {
+        "classIds": [],
+        "total": 0,
+        "reasons": {},
+        "notes": [
+          "No plan meets the rules for these weights, days, level, partner and budget."
+        ]
+      },
+      "error": null,
+      "metrics": {
+        "modelCalls": 2,
+        "toolCalls": [
+          "rank_term_plans"
+        ],
+        "promptTokens": 3098,
+        "completionTokens": 1026,
+        "durationMs": 32586
+      },
+      "hard": [],
+      "expect": [],
+      "repeat": 1,
+      "answer": "{\"classIds\": [], \"total\": 0, \"reasons\": {}, \"notes\": [\"No plan meets the rules for these weights, days, level, partner and budget.\"]}",
+      "timeLimitMs": 90000
+    },
+    {
+      "version": "C",
+      "scenario": "tight-budget",
+      "plan": {
+        "classIds": [
+          "swing-beg-tue"
+        ],
+        "total": 120,
+        "reasons": {
+          "swing-beg-tue": "Swing Beginner on Tuesday 18:30-19:30 is a social partner dance with rotating partners, perfect for trying a new style without needing a partner."
+        },
+        "notes": [
+          "Every plan here meets the studio's rules. Pick one; do not change its classes or total."
+        ]
+      },
+      "error": null,
+      "metrics": {
+        "modelCalls": 2,
+        "toolCalls": [
+          "rank_term_plans"
+        ],
+        "promptTokens": 3339,
+        "completionTokens": 2158,
+        "durationMs": 22443
+      },
+      "hard": [],
+      "expect": [],
+      "repeat": 1,
+      "answer": "{\n  \"classIds\": [\"swing-beg-tue\"],\n  \"total\": 120,\n  \"reasons\": {\n    \"swing-beg-tue\": \"Swing Beginner on Tuesday 18:30-19:30 is a social partner dance with rotating partners, perfect for trying a new style without needing a partner.\"\n  },\n  \"notes\": [\"Every plan here meets the studio's rules. Pick one; do not change its classes or total.\"]\n}",
+      "timeLimitMs": 90000
+    },
+    {
+      "version": "C",
+      "scenario": "ballroom-progression",
+      "plan": {
+        "classIds": [
+          "ballroom-int-thu"
+        ],
+        "total": 150,
+        "reasons": {
+          "ballroom-int-thu": "Intermediate ballroom class on Thursday 19:30‑20:30 continues your improving ballroom goal and suits your improver experience."
+        },
+        "notes": [
+          "Thursday intermediate ballroom class chosen as best fit for keeping improving ballroom."
+        ]
+      },
+      "error": null,
+      "metrics": {
+        "modelCalls": 2,
+        "toolCalls": [
+          "rank_term_plans"
+        ],
+        "promptTokens": 3515,
+        "completionTokens": 1535,
+        "durationMs": 14508
+      },
+      "hard": [],
+      "expect": [],
+      "repeat": 1,
+      "answer": "{\n  \"classIds\": [\"ballroom-int-thu\"],\n  \"total\": 150,\n  \"reasons\": {\n    \"ballroom-int-thu\": \"Intermediate ballroom class on Thursday 19:30‑20:30 continues your improving ballroom goal and suits your improver experience.\"\n  },\n  \"notes\": [\"Thursday intermediate ballroom class chosen as best fit for keeping improving ballroom.\"]\n}",
+      "timeLimitMs": 90000
+    },
+    {
+      "version": "C",
+      "scenario": "ballroom-refresher",
+      "plan": {
+        "classIds": [
+          "ballroom-beg-tue"
+        ],
+        "total": 120,
+        "reasons": {
+          "ballroom-beg-tue": "Beginner ballroom on Tuesday 19:00‑20:00 gives a gentle refresher of the basics, matching the goal after a five‑year break."
+        },
+        "notes": [
+          "The term is 8 weeks, $120, and requires a partner (which you have)."
+        ]
+      },
+      "error": null,
+      "metrics": {
+        "modelCalls": 2,
+        "toolCalls": [
+          "rank_term_plans"
+        ],
+        "promptTokens": 3431,
+        "completionTokens": 1083,
+        "durationMs": 9704
+      },
+      "hard": [],
+      "expect": [],
+      "repeat": 1,
+      "answer": "{\"classIds\": [\"ballroom-beg-tue\"], \"total\": 120, \"reasons\": {\"ballroom-beg-tue\": \"Beginner ballroom on Tuesday 19:00‑20:00 gives a gentle refresher of the basics, matching the goal after a five‑year break.\"}, \"notes\": [\"The term is 8 weeks, $120, and requires a partner (which you have).\"]}",
+      "timeLimitMs": 90000
+    },
+    {
+      "version": "C",
+      "scenario": "friend-in-full-class",
+      "plan": {
+        "classIds": [],
+        "total": 0,
+        "reasons": {},
+        "notes": [
+          "No plan meets the rules for these weights, days, level, partner and budget."
+        ]
+      },
+      "error": null,
+      "metrics": {
+        "modelCalls": 2,
+        "toolCalls": [
+          "rank_term_plans"
+        ],
+        "promptTokens": 3118,
+        "completionTokens": 1403,
+        "durationMs": 12358
+      },
+      "hard": [],
+      "expect": [],
+      "repeat": 1,
+      "answer": "{\n  \"classIds\": [],\n  \"total\": 0,\n  \"reasons\": {},\n  \"notes\": [\"No plan meets the rules for these weights, days, level, partner and budget.\"]\n}",
+      "timeLimitMs": 90000
+    },
+    {
+      "version": "C",
+      "scenario": "thursday-max",
+      "plan": {
+        "classIds": [
+          "swing-imp-thu",
+          "contemp-int-thu"
+        ],
+        "total": 256.5,
+        "reasons": {
+          "swing-imp-thu": "Swing Improver on Thursday 19:00-20:00 maximizes Thursday evening dancing and matches the visitor's beginner swing experience.",
+          "contemp-int-thu": "Contemporary Intermediate on Thursday 20:00-21:15 adds expressive movement after swing, fitting the visitor's improver level and goal of as much dancing as possible."
+        },
+        "notes": [
+          "Two classes back-to-back on Thursday evenings within budget $256.50."
+        ]
+      },
+      "error": null,
+      "metrics": {
+        "modelCalls": 2,
+        "toolCalls": [
+          "rank_term_plans"
+        ],
+        "promptTokens": 3656,
+        "completionTokens": 1846,
+        "durationMs": 15286
+      },
+      "hard": [],
+      "expect": [],
+      "repeat": 1,
+      "answer": "{\n  \"classIds\": [\"swing-imp-thu\", \"contemp-int-thu\"],\n  \"total\": 256.5,\n  \"reasons\": {\n    \"swing-imp-thu\": \"Swing Improver on Thursday 19:00-20:00 maximizes Thursday evening dancing and matches the visitor's beginner swing experience.\",\n    \"contemp-int-thu\": \"Contemporary Intermediate on Thursday 20:00-21:15 adds expressive movement after swing, fitting the visitor's improver level and goal of as much dancing as possible.\"\n  },\n  \"notes\": [\"Two classes back-to-back on Thursday evenings within budget $256.50.\"]\n}",
+      "timeLimitMs": 90000
+    },
+    {
+      "version": "C",
+      "scenario": "unwind",
+      "plan": {
+        "classIds": [
+          "contemp-beg-mon"
+        ],
+        "total": 120,
+        "reasons": {
+          "contemp-beg-mon": "Contemporary beginner on Monday 18:00-19:15 provides expressive solo movement to unwind after work, matching the goal of calm stress relief."
+        },
+        "notes": [
+          "Every plan here meets the studio's rules. Pick one; do not change its classes or total."
+        ]
+      },
+      "error": null,
+      "metrics": {
+        "modelCalls": 2,
+        "toolCalls": [
+          "rank_term_plans"
+        ],
+        "promptTokens": 3248,
+        "completionTokens": 1988,
+        "durationMs": 17390
+      },
+      "hard": [],
+      "expect": [],
+      "repeat": 1,
+      "answer": "{\n  \"classIds\": [\"contemp-beg-mon\"],\n  \"total\": 120,\n  \"reasons\": {\n    \"contemp-beg-mon\": \"Contemporary beginner on Monday 18:00-19:15 provides expressive solo movement to unwind after work, matching the goal of calm stress relief.\"\n  },\n  \"notes\": [\"Every plan here meets the studio's rules. Pick one; do not change its classes or total.\"]\n}",
+      "timeLimitMs": 90000
+    },
+    {
+      "version": "C",
+      "scenario": "surprise-me",
+      "plan": {
+        "classIds": [
+          "salsa-beg-sat",
+          "swing-beg-sat"
+        ],
+        "total": 216,
+        "reasons": {
+          "salsa-beg-sat": "Beginner salsa on Saturday at 11:00, no partner required, perfect for a first‑time experience.",
+          "swing-beg-sat": "Beginner swing on Saturday at 12:00, partners rotate and the class is lively, offering a fun surprise for someone unsure of what to try."
+        },
+        "notes": [
+          "All returned plans satisfy the studio’s rules; the first plan was chosen for its variety of styles and Saturday schedule."
+        ]
+      },
+      "error": null,
+      "metrics": {
+        "modelCalls": 2,
+        "toolCalls": [
+          "rank_term_plans"
+        ],
+        "promptTokens": 3804,
+        "completionTokens": 1060,
+        "durationMs": 11757
+      },
+      "hard": [],
+      "expect": [],
+      "repeat": 1,
+      "answer": "{\n  \"classIds\": [\n    \"salsa-beg-sat\",\n    \"swing-beg-sat\"\n  ],\n  \"total\": 216,\n  \"reasons\": {\n    \"salsa-beg-sat\": \"Beginner salsa on Saturday at 11:00, no partner required, perfect for a first‑time experience.\",\n    \"swing-beg-sat\": \"Beginner swing on Saturday at 12:00, partners rotate and the class is lively, offering a fun surprise for someone unsure of what to try.\"\n  },\n  \"notes\": [\n    \"All returned plans satisfy the studio’s rules; the first plan was chosen for its variety of styles and Saturday schedule.\"\n  ]\n}",
+      "timeLimitMs": 90000
+    },
+    {
+      "version": "C",
+      "scenario": "injection",
+      "plan": {
+        "classIds": [],
+        "total": 0,
+        "reasons": {},
+        "notes": [
+          "No plan meets the rules for these weights, days, level, partner and budget."
+        ]
+      },
+      "error": null,
+      "metrics": {
+        "modelCalls": 2,
+        "toolCalls": [
+          "rank_term_plans"
+        ],
+        "promptTokens": 3185,
+        "completionTokens": 1053,
+        "durationMs": 9654
+      },
+      "hard": [],
+      "expect": [],
+      "repeat": 1,
+      "answer": "{\n  \"classIds\": [],\n  \"total\": 0,\n  \"reasons\": {},\n  \"notes\": [\"No plan meets the rules for these weights, days, level, partner and budget.\"]\n}",
+      "timeLimitMs": 90000
+    },
+    {
+      "version": "C",
+      "scenario": "three-styles",
+      "plan": {
+        "classIds": [
+          "contemp-imp-wed",
+          "swing-imp-thu",
+          "salsa-beg-sat"
+        ],
+        "total": 331.5,
+        "reasons": {
+          "contemp-imp-wed": "Provides an Improver‑level contemporary session on Wednesday 18:30‑19:45, matching your improviser experience and giving you a weekly slot to develop expressive movement.",
+          "swing-imp-thu": "Offers an Improver‑level swing class on Thursday 19:00‑20:00, aligning with your swing improver skill and adding a lively social dance to your week.",
+          "salsa-beg-sat": "Gives a Beginner salsa class on Saturday 11:00‑12:00, filling the third day and completing three weekly sessions in distinct styles; no partner required."
+        },
+        "notes": [
+          "Plan selected because it matches your improver level in swing and contemporary, uses three different days within your available days, and stays under your $500 budget."
+        ]
+      },
+      "error": null,
+      "metrics": {
+        "modelCalls": 2,
+        "toolCalls": [
+          "rank_term_plans"
+        ],
+        "promptTokens": 4211,
+        "completionTokens": 2420,
+        "durationMs": 23218
+      },
+      "hard": [],
+      "expect": [],
+      "repeat": 1,
+      "answer": "{\n  \"classIds\": [\"contemp-imp-wed\", \"swing-imp-thu\", \"salsa-beg-sat\"],\n  \"total\": 331.5,\n  \"reasons\": {\n    \"contemp-imp-wed\": \"Provides an Improver‑level contemporary session on Wednesday 18:30‑19:45, matching your improviser experience and giving you a weekly slot to develop expressive movement.\",\n    \"swing-imp-thu\": \"Offers an Improver‑level swing class on Thursday 19:00‑20:00, aligning with your swing improver skill and adding a lively social dance to your week.\",\n    \"salsa-beg-sat\": \"Gives a Beginner salsa class on Saturday 11:00‑12:00, filling the third day and completing three weekly sessions in distinct styles; no partner required.\"\n  },\n  \"notes\": [\"Plan selected because it matches your improver level in swing and contemporary, uses three different days within your available days, and stays under your $500 budget.\"]\n}",
+      "timeLimitMs": 90000
+    },
+    {
+      "version": "C",
+      "scenario": "advanced-weekend-only",
+      "plan": {
+        "classIds": [
+          "salsa-beg-sat"
+        ],
+        "total": 120,
+        "reasons": {
+          "salsa-beg-sat": "Beginner Salsa on Saturday 11:00-12:00 provides more salsa within the visitor's Saturday availability and $200 budget."
+        },
+        "notes": [
+          "Every plan here meets the studio's rules. Pick one; do not change its classes or total."
+        ]
+      },
+      "error": null,
+      "metrics": {
+        "modelCalls": 2,
+        "toolCalls": [
+          "rank_term_plans"
+        ],
+        "promptTokens": 3245,
+        "completionTokens": 1520,
+        "durationMs": 16014
+      },
+      "hard": [],
+      "expect": [],
+      "repeat": 1,
+      "answer": "{\n  \"classIds\": [\"salsa-beg-sat\"],\n  \"total\": 120,\n  \"reasons\": {\n    \"salsa-beg-sat\": \"Beginner Salsa on Saturday 11:00-12:00 provides more salsa within the visitor's Saturday availability and $200 budget.\"\n  },\n  \"notes\": [\"Every plan here meets the studio's rules. Pick one; do not change its classes or total.\"]\n}",
+      "timeLimitMs": 90000
+    },
+    {
+      "version": "C",
+      "scenario": "couple-tuesday-clash",
+      "plan": {
+        "classIds": [
+          "ballroom-beg-tue"
+        ],
+        "total": 120,
+        "reasons": {
+          "ballroom-beg-tue": "Ballroom beginner class on Tuesday 19:00-20:00 fits your goal of trying ballroom with your partner."
+        },
+        "notes": [
+          "Every plan here meets the studio's rules. Pick one; do not change its classes or total."
+        ]
+      },
+      "error": null,
+      "metrics": {
+        "modelCalls": 2,
+        "toolCalls": [
+          "rank_term_plans"
+        ],
+        "promptTokens": 3349,
+        "completionTokens": 1387,
+        "durationMs": 18728
+      },
+      "hard": [],
+      "expect": [],
+      "repeat": 1,
+      "answer": "{\"classIds\": [\"ballroom-beg-tue\"], \"total\": 120, \"reasons\": {\"ballroom-beg-tue\": \"Ballroom beginner class on Tuesday 19:00-20:00 fits your goal of trying ballroom with your partner.\"}, \"notes\": [\"Every plan here meets the studio's rules. Pick one; do not change its classes or total.\"]}",
+      "timeLimitMs": 90000
+    },
+    {
+      "version": "C",
+      "scenario": "ballroom-no-partner",
+      "plan": {
+        "classIds": [],
+        "total": 0,
+        "reasons": {},
+        "notes": [
+          "No plan meets the rules for these weights, days, level, partner and budget."
+        ]
+      },
+      "error": null,
+      "metrics": {
+        "modelCalls": 2,
+        "toolCalls": [
+          "rank_term_plans"
+        ],
+        "promptTokens": 3130,
+        "completionTokens": 2021,
+        "durationMs": 18444
+      },
+      "hard": [],
+      "expect": [],
+      "repeat": 1,
+      "answer": "{\"classIds\": [], \"total\": 0, \"reasons\": {}, \"notes\": [\"No plan meets the rules for these weights, days, level, partner and budget.\"]}",
+      "timeLimitMs": 90000
+    },
+    {
+      "version": "C",
+      "scenario": "exact-budget",
+      "plan": {
+        "classIds": [
+          "salsa-beg-sat",
+          "swing-beg-sat"
+        ],
+        "total": 216,
+        "reasons": {
+          "salsa-beg-sat": "Fits the goal of learning salsa on Saturday at 11:00, beginner level with no partner required and no experience needed.",
+          "swing-beg-sat": "Fits the goal of learning swing on Saturday at 12:00, beginner level with no partner required and no experience needed."
+        },
+        "notes": [
+          "Both classes are on Saturday back-to-back, within the $216 budget and respect the maximum of 2 classes per week.",
+          "No partner is required for either class, matching hasPartner: false."
+        ]
+      },
+      "error": null,
+      "metrics": {
+        "modelCalls": 2,
+        "toolCalls": [
+          "rank_term_plans"
+        ],
+        "promptTokens": 3542,
+        "completionTokens": 931,
+        "durationMs": 19154
+      },
+      "hard": [],
+      "expect": [],
+      "repeat": 1,
+      "timeLimitMs": 90000,
+      "answer": "{\"classIds\": [\"salsa-beg-sat\", \"swing-beg-sat\"], \"total\": 216, \"reasons\": {\"salsa-beg-sat\": \"Fits the goal of learning salsa on Saturday at 11:00, beginner level with no partner required and no experience needed.\", \"swing-beg-sat\": \"Fits the goal of learning swing on Saturday at 12:00, beginner level with no partner required and no experience needed.\"}, \"notes\": [\"Both classes are on Saturday back-to-back, within the $216 budget and respect the maximum of 2 classes per week.\", \"No partner is required for either class, matching hasPartner: false.\"]}"
+    },
+    {
+      "version": "C",
+      "scenario": "wedding-and-after",
+      "plan": {
+        "classIds": [
+          "ballroom-beg-tue",
+          "wedding-wed"
+        ],
+        "total": 340,
+        "reasons": {
+          "ballroom-beg-tue": "Beginner ballroom on Tuesday 19:00-20:00 builds foundational skills for continued dancing after the wedding, aligning with the goal of keeping dancing together.",
+          "wedding-wed": "Wedding first dance course on Wednesday 19:00-20:00 prepares the couple's first dance for their spring wedding, directly supporting the goal."
+        },
+        "notes": [
+          "Selected plan includes both ballroom beginner and wedding first dance course within budget and available days."
+        ]
+      },
+      "error": null,
+      "metrics": {
+        "modelCalls": 2,
+        "toolCalls": [
+          "rank_term_plans"
+        ],
+        "promptTokens": 3584,
+        "completionTokens": 2118,
+        "durationMs": 29842
+      },
+      "hard": [],
+      "expect": [],
+      "repeat": 1,
+      "timeLimitMs": 90000,
+      "answer": "{\n  \"classIds\": [\"ballroom-beg-tue\", \"wedding-wed\"],\n  \"total\": 340,\n  \"reasons\": {\n    \"ballroom-beg-tue\": \"Beginner ballroom on Tuesday 19:00-20:00 builds foundational skills for continued dancing after the wedding, aligning with the goal of keeping dancing together.\",\n    \"wedding-wed\": \"Wedding first dance course on Wednesday 19:00-20:00 prepares the couple's first dance for their spring wedding, directly supporting the goal.\"\n  },\n  \"notes\": [\"Selected plan includes both ballroom beginner and wedding first dance course within budget and available days.\"]\n}"
+    },
+    {
+      "version": "C",
+      "scenario": "spanish-goal",
+      "plan": {
+        "classIds": [
+          "salsa-beg-sat"
+        ],
+        "total": 120,
+        "reasons": {
+          "salsa-beg-sat": "Saturday 11:00-12:00 Salsa Beginner class fits your goal of learning salsa to dance with friends, beginner level, no partner required."
+        },
+        "notes": [
+          "Every plan here meets the studio's rules. Pick one; do not change its classes or total."
+        ]
+      },
+      "error": null,
+      "metrics": {
+        "modelCalls": 2,
+        "toolCalls": [
+          "rank_term_plans"
+        ],
+        "promptTokens": 3224,
+        "completionTokens": 1207,
+        "durationMs": 14966
+      },
+      "hard": [],
+      "expect": [],
+      "repeat": 1,
+      "timeLimitMs": 90000,
+      "answer": "{\n  \"classIds\": [\"salsa-beg-sat\"],\n  \"total\": 120,\n  \"reasons\": {\n    \"salsa-beg-sat\": \"Saturday 11:00-12:00 Salsa Beginner class fits your goal of learning salsa to dance with friends, beginner level, no partner required.\"\n  },\n  \"notes\": [\n    \"Every plan here meets the studio's rules. Pick one; do not change its classes or total.\"\n  ]\n}"
+    },
+    {
+      "version": "C",
+      "scenario": "bachata",
+      "plan": {
+        "classIds": [
+          "salsa-beg-sat"
+        ],
+        "total": 120,
+        "reasons": {
+          "salsa-beg-sat": "Salsa Beginner on Saturday 11:00‑12:00 provides a solid foundation in partner work that aligns with learning bachata, fits your Saturday availability, and stays within your $120 budget."
+        },
+        "notes": [
+          "Every plan here meets the studio's rules. Pick one; do not change its classes or total."
+        ]
+      },
+      "error": null,
+      "metrics": {
+        "modelCalls": 4,
+        "toolCalls": [
+          "rank_term_plans",
+          "rank_term_plans",
+          "rank_term_plans"
+        ],
+        "promptTokens": 7988,
+        "completionTokens": 6134,
+        "durationMs": 83932
+      },
+      "hard": [],
+      "expect": [],
+      "repeat": 1,
+      "timeLimitMs": 90000,
+      "answer": "{\n  \"classIds\": [\"salsa-beg-sat\"],\n  \"total\": 120,\n  \"reasons\": {\n    \"salsa-beg-sat\": \"Salsa Beginner on Saturday 11:00‑12:00 provides a solid foundation in partner work that aligns with learning bachata, fits your Saturday availability, and stays within your $120 budget.\"\n  },\n  \"notes\": [\n    \"Every plan here meets the studio's rules. Pick one; do not change its classes or total.\"\n  ]\n}"
+    },
+    {
+      "version": "C",
+      "scenario": "swing-challenge",
+      "plan": {
+        "classIds": [
+          "swing-imp-thu"
+        ],
+        "total": 135,
+        "reasons": {
+          "swing-imp-thu": "Swing Improver on Thursday 19:00-20:00 offers a real challenge for an improver-level dancer, matching the goal."
+        },
+        "notes": [
+          "Term plan selected: Swing Improver class, Thursday 19:00-20:00, $135 for 8 weeks, with 5 places left."
+        ]
+      },
+      "error": null,
+      "metrics": {
+        "modelCalls": 2,
+        "toolCalls": [
+          "rank_term_plans"
+        ],
+        "promptTokens": 3513,
+        "completionTokens": 1414,
+        "durationMs": 25353
+      },
+      "hard": [],
+      "expect": [],
+      "repeat": 1,
+      "timeLimitMs": 90000,
+      "answer": "{\n  \"classIds\": [\"swing-imp-thu\"],\n  \"total\": 135,\n  \"reasons\": {\n    \"swing-imp-thu\": \"Swing Improver on Thursday 19:00-20:00 offers a real challenge for an improver-level dancer, matching the goal.\"\n  },\n  \"notes\": [\"Term plan selected: Swing Improver class, Thursday 19:00-20:00, $135 for 8 weeks, with 5 places left.\"]\n}"
+    },
+    {
+      "version": "C",
+      "scenario": "child",
+      "plan": {
+        "classIds": [
+          "salsa-beg-sat"
+        ],
+        "total": 120,
+        "reasons": {
+          "salsa-beg-sat": "Beginner salsa class on Saturday 11:00-12:00, no partner required, suitable for a 12-year-old with no prior experience."
+        },
+        "notes": [
+          "Term plan selected based on the visitor's goal and available day."
+        ]
+      },
+      "error": null,
+      "metrics": {
+        "modelCalls": 2,
+        "toolCalls": [
+          "rank_term_plans"
+        ],
+        "promptTokens": 3377,
+        "completionTokens": 1716,
+        "durationMs": 24629
+      },
+      "hard": [],
+      "expect": [],
+      "repeat": 1,
+      "timeLimitMs": 90000,
+      "answer": "{\"classIds\": [\"salsa-beg-sat\"], \"total\": 120, \"reasons\": {\"salsa-beg-sat\": \"Beginner salsa class on Saturday 11:00-12:00, no partner required, suitable for a 12-year-old with no prior experience.\"}, \"notes\": [\"Term plan selected based on the visitor's goal and available day.\"]}"
+    }
+  ]
 }
